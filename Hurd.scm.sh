@@ -39,3 +39,6 @@ cat > ~/hurd.scm <<'EOF'
 
   (services %base-services))
 EOF
+
+sed -i 's/(use-modules (gnu) (gnu packages hurd)/(use-modules (gnu) (gnu packages hurd) (guix packages)/' ~/hurd.scm
+head -1 ~/hurd.scm
