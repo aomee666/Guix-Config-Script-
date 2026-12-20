@@ -1,5 +1,5 @@
 cat > ~/hurd.scm <<'EOF'
-(use-modules (gnu))
+(use-modules (gnu) (gnu packages hurd))
 (use-service-modules networking ssh)
 (use-package-modules bootloaders)
 
@@ -9,8 +9,6 @@ cat > ~/hurd.scm <<'EOF'
   (locale "en_GB.utf8")
 
   (kernel hurd)
-  (initrd (lambda (file-systems . rest)
-            (apply hurd-initrd file-systems #:hurd hurd rest)))
   (firmware '())
 
   (bootloader (bootloader-configuration
@@ -31,10 +29,7 @@ cat > ~/hurd.scm <<'EOF'
                 (supplementary-groups '("wheel" "netdev" "audio" "video")))
                %base-user-accounts))
 
-  (packages (append (list) %base-packages))
+  (packages %base-packages)
 
-  (services (append (list (service dhcp-client-service-type)
-                          (service openssh-service-type))
-                    %base-services)))
+  (services %base-services))
 EOF
-cat ~/hurd.scm
