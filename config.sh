@@ -1,4 +1,3 @@
-mkdir -p /mnt/etc
 cat > /etc/config.scm <<'EOF'
 (use-modules (gnu))
 (use-service-modules desktop networking ssh xorg)
