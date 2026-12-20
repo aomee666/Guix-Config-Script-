@@ -1,7 +1,13 @@
 cat > ~/hurd.scm <<'EOF'
-(use-modules (gnu) (gnu packages hurd))
+(use-modules (gnu) (gnu packages hurd) (gnu packages base) (srfi srfi-1))
 (use-service-modules networking ssh)
 (use-package-modules bootloaders)
+
+(define (no-alsa packages)
+  (remove (lambda (p)
+            (member (package-name p)
+                    '("alsa-lib" "alsa-utils" "alsa-plugins" "pulseaudio")))
+          packages))
 
 (operating-system
   (host-name "t500-hurd")
@@ -29,7 +35,7 @@ cat > ~/hurd.scm <<'EOF'
                 (supplementary-groups '("wheel" "netdev" "audio" "video")))
                %base-user-accounts))
 
-  (packages %base-packages)
+  (packages (no-alsa %base-packages))
 
   (services %base-services))
 EOF
